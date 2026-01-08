@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: dim_customers
+    description: "Customer dimension table."
+    columns:
+      - name: customer_id
+        tests:
+          - not_null
+          - unique
+
+  - name: fct_orders
+    description: "Order fact table."
+    columns:
+      - name: order_id
+        tests:
+          - not_null
+          - unique
+      - name: customer_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_customers')
+              field: customer_id
+      - name: order_ts
+        tests:
+          - not_null
+      - name: amount
+        tests:
+          - not_null
+
+  - name: rpt_customer_revenue
+    description: "Simple report: revenue by customer."
+    columns:
+      - name: customer_id
+        tests:
+          - not_null

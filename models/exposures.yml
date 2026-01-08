@@ -1,0 +1,15 @@
+version: 2
+
+exposures:
+  - name: customer_revenue_dashboard
+    type: dashboard
+    maturity: medium
+    url: https://example.com/bi/customer_revenue
+    description: "A demo dashboard that tracks customer revenue."
+
+    depends_on:
+      - ref('rpt_customer_revenue')
+
+    owner:
+      name: Data Team
+      email: data@example.com

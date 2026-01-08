@@ -1,0 +1,8 @@
+dbt_sqlmesh_starter:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "./warehouse.duckdb"
+      schema: "main"
+      threads: 4

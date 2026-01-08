@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: stg_customers
+    description: "Cleaned customer records from the customers seed."
+    columns:
+      - name: customer_id
+        tests:
+          - not_null
+          - unique
+      - name: customer_name
+        tests:
+          - not_null
+      - name: customer_email
+        tests:
+          - not_null
+
+  - name: stg_orders
+    description: "Cleaned order events from the orders seed."
+    columns:
+      - name: order_id
+        tests:
+          - not_null
+          - unique
+      - name: customer_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_customers')
+              field: customer_id
+      - name: order_ts
+        tests:
+          - not_null
+      - name: amount
+        tests:
+          - not_null

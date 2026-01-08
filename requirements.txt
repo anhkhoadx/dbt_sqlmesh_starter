@@ -1,0 +1,3 @@
+dbt-duckdb>=1.8.0
+sqlmesh[dbt]
+sqlmesh[web]

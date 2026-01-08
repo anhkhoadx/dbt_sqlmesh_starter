@@ -1,0 +1,17 @@
+# SQLMesh settings layered on top of the dbt project.
+# See: https://sqlmesh.readthedocs.io/en/stable/integrations/dbt/
+
+# Local gateway using DuckDB file in the project root.
+gateways:
+  local:
+    connection:
+      type: duckdb
+      database: warehouse.duckdb
+
+# Use the local gateway by default.
+default_gateway: local
+
+# Defaults applied to models when SQLMesh executes them.
+model_defaults:
+  dialect: duckdb
+  start: '2026-01-01'
